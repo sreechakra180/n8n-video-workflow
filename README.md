@@ -1,23 +1,64 @@
-# N8N Workflows - Enterprise Automation Systems
+# Video Publishing Workflow
 
-Production-ready JSON configurations for YouTube automation and content publishing pipelines.
+Plans, creates and publishes one short video every day.
 
-# Overview
-Managing digital media pipelines manually introduces significant operational overhead. `N8N Workflows` provides JSON workflow definitions for the n8n automation engine. These files automate content processing, trigger YouTube API uploads, and coordinate cross-platform notifications, enabling developer-level workflow automation.
+<!-- demo:start -->
+[![Watch the demo of Video Publishing Workflow](https://sreechakra180.github.io/project-videos/n8n-video-workflow/thumb.jpg)](https://sreechakra180.github.io/project-videos/n8n-video-workflow/)
 
-# Core Engineering Highlights
-* **Visual Content Pipelines**: Outlines structured API endpoints, triggers, and notification nodes.
-* **YouTube API Integration**: Automates channel operations and updates video metadata.
-* **Declarative JSON Workflows**: Modular JSON configurations compatible with N8N server engines.
+**[Watch the video](https://sreechakra180.github.io/project-videos/n8n-video-workflow/)** (2:48, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/n8n-video-workflow/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# Tech Stack & Engineering Rationale
-* **N8N** -> Node-based, open-source workflow automation engine.
-* **JSON Schema** -> Declarative, versionable workflow files.
-* **REST APIs** -> Unified integration across web services.
+**Status:** Walkthrough - file checked, workflow not run
+<!-- demo:end -->
 
-# Future Expansion
-* **AI Content Summarization**: Integrate LLM nodes into N8N to automatically write video descriptions and social copy.
-* **Multi-Platform Syndication**: Expand workflows to sync uploads to Twitter, LinkedIn, and Discord.
+## The problem
 
-# Developer Notes
-These workflows were designed to optimize publishing schedules. They show how declarative configurations can replace custom scripting for standard API integrations.
+A daily video means the same work again and again: find an idea, make clips, add sound, and upload to many sites.
+
+## What it does
+
+- 35 connected steps
+- Idea, clips, sound and final cut
+- Upload steps for nine sites
+- Check without n8n
+
+## How it works
+
+```mermaid
+flowchart LR
+    n00["Schedule<br/>Once a day"]
+    n10["Idea and prompts<br/>Two AI agents"]
+    n20["Clips and sound<br/>Wavespeed and Fal AI"]
+    n30["Google Sheets<br/>Keeps track"]
+    n40["Upload<br/>Nine sites"]
+    n00 --> n10
+    n10 --> n20
+    n20 --> n30
+    n30 --> n40
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| Workflow | `YOUTUBE.JSON` | Import this file into n8n |
+| Check | `check_workflow.py` | Tests the links between steps |
+
+## Design decisions
+
+- A sheet keeps the state between steps
+- One upload service instead of nine
+
+## Run it
+
+```
+python check_workflow.py
+Import YOUTUBE.JSON in n8n and add your own accounts
+```
+
+## Built with
+
+n8n, GPT-4.1, Wavespeed AI, Fal AI, Blotato, Google Sheets
+
+## Known limits
+
+- Not run: needs accounts for OpenAI, Google Sheets, Wavespeed, Fal AI and Blotato
+- It publishes without a person checking first
+- It looks like an adapted public template

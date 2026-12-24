@@ -5,7 +5,7 @@ Plans, creates and publishes one short video every day.
 <!-- demo:start -->
 [![Watch the demo of Video Publishing Workflow](https://sreechakra180.github.io/project-videos/n8n-video-workflow/thumb.jpg)](https://sreechakra180.github.io/project-videos/n8n-video-workflow/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/n8n-video-workflow/)** (2:48, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/n8n-video-workflow/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/n8n-video-workflow/)** (3:10, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/n8n-video-workflow/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Walkthrough - file checked, workflow not run
 <!-- demo:end -->
